@@ -26,6 +26,7 @@
   .results th{font-weight:400;color:var(--ink)}
   .results td.act{white-space:nowrap;color:var(--ink)}
   .proj-content p.ss-note{font-size:.78rem}
+  .proj-cover figcaption{font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--muted);margin-top:.8rem}
   @media (max-width:640px){.results{font-size:.8rem}.results caption,.results td:not(.num){text-align:left;hyphens:manual}.results th,.results td{padding:.5rem .35rem}.results td.act{white-space:normal}}
 </style>
 </head>
@@ -81,6 +82,14 @@
   </ul>
   <p>I rehearse on headphones. On loudspeakers the microphone hears the second voice, so at soundcheck the system measures how much comes back and turns its closest voice down or off.</p>
 
+</div>
+
+<figure class="proj-cover">
+  <img src="images/secondself_overview.png" loading="lazy" width="2400" height="1428" alt="Second Self system overview in three parts: ss.listener keeps the sung segments of the live vocal as a vocal memory; ss.recall returns an earlier version of a phrase over the same chord at the same offset as the live voice, in the act set by ss.autonomy, to two loudspeakers; the four acts and the ending, from listening in act I to eight bars alone and one held note">
+  <figcaption>System overview. (a) ss.listener keeps only my sung segments. (b) ss.recall returns an earlier version over the same chord at the same offset, in the act set by ss.autonomy. (c) What the second voice sings in each act.</figcaption>
+</figure>
+
+<div class="proj-content">
   <h2>System design</h2>
   <p><strong>Remember.</strong> The system cuts my singing into phrases at each new sound. For every phrase it notes the chord I sang it on, where in the bar it began, and which verse it belongs to. Background noise is dropped, and nothing is recorded in the intro or in the rests between verses.</p>
   <p><strong>Return in place.</strong> A phrase comes back only over the chord it was sung on, at the same point in the bar. It is in time and in harmony because of where it is placed, so no pitch or timing correction is needed. Nothing the second voice sings can clash with the chords, because all of it was first sung over those same chords.</p>
