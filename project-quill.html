@@ -19,7 +19,7 @@
 <link href="css/shared.css" rel="stylesheet"/>
 <link href="css/project.css" rel="stylesheet"/>
 <style>
-.quill-matrix{display:grid;grid-template-columns:minmax(4.5rem,1.2fr) repeat(4,1fr);gap:.5rem;align-items:center;margin:1.6rem 0 1rem}
+.quill-matrix{display:grid;grid-template-columns:minmax(4.5rem,1.2fr) repeat(3,1fr);gap:.5rem;align-items:center;margin:1.6rem 0 1rem}
 .quill-matrix span{font-family:var(--display);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .qm-head{text-align:center}
 .qm-corner{font-size:.58rem !important;line-height:1.4}
@@ -36,11 +36,14 @@
 .quill-app figcaption,.proj-cover figcaption{font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--muted);margin-top:.8rem}
 .qm-status{min-height:0;margin:0 !important;font-size:.78rem !important}
 .qm-status:not(:empty){margin-bottom:1rem !important}
-@media(max-width:420px){.quill-matrix{gap:.3rem;grid-template-columns:minmax(3.5rem,1.1fr) repeat(4,minmax(0,1fr))}.quill-matrix span{font-size:.61rem;letter-spacing:.03em}.qm-corner{font-size:.52rem !important}.proj-paper{margin-left:4vw;margin-right:4vw;padding:1.4rem}}
+@media(max-width:420px){.quill-matrix{gap:.3rem;grid-template-columns:minmax(3.5rem,1.1fr) repeat(3,minmax(0,1fr))}.quill-matrix span{font-size:.61rem;letter-spacing:.03em}.qm-corner{font-size:.52rem !important}.proj-paper{margin-left:4vw;margin-right:4vw;padding:1.4rem}}
 
 .quill-architecture-frame{overflow:hidden;border-radius:16px;background:#fff}
 .quill-architecture-frame img{display:block;width:100%;max-width:none;border-radius:0}
 .proj-cover .ai-note{font-family:var(--mono);font-size:.7rem;line-height:1.6;color:var(--muted);font-style:italic;margin-top:.35rem;opacity:.85}
+.quill-platform{margin:1.4rem 0 1.8rem;padding:1rem 1.2rem;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:12px;background:rgba(255,255,255,.45)}
+.quill-platform h3{font-family:var(--display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 .6rem}
+.proj-content .quill-platform p{margin:0}
 </style>
 </head>
 <body>
@@ -50,8 +53,9 @@
 <div class="proj-meta">
 <span class="tag">Independent Research · First Author</span>
 <span class="tag">Accepted at ISMIR 2026 LBD</span>
-<span class="tag">Audiotool Let’s Build 2026 · 3rd Place, Sound Design</span>
+<span class="tag">Audiotool Let’s Build 2026 · 3rd Place, Sound Design &amp; Synthesis</span>
 <span class="tag">Real-Time Synthesis · DDSP · Expressive Performance</span>
+<span class="tag">Desktop App · Tested on macOS</span>
 </div>
 <p class="subtitle">Play a wine glass with a violinist’s vibrato, or a trumpet with a guitarist’s slides.</p>
 <div class="proj-links hero-links">
@@ -63,32 +67,29 @@
 </div>
 </div>
 <div class="proj-video">
-<div class="video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/EhepbJxW9SM" title="Quill demo video"></iframe></div>
+<div class="video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/AvYoA9-lOm8" title="Quill demo video"></iframe></div>
 <p class="caption">Demo video · ISMIR 2026 Late-Breaking Demo</p>
 </div>
 <div class="proj-content">
 <h2>Overview</h2>
 <p>Quill is a desktop instrument that lets musicians reuse the sound of an instrument and the way it is played independently. From a short monophonic recording, it captures two assets: <strong>a timbre</strong> and <strong>a library of note-level behaviors</strong>. A new MIDI melody can pair any behavior library with any compatible timbre, <strong>without retraining</strong>.</p>
-<p>A sampler keeps sound and performance together and plays them back. <strong>Timbre transfer</strong> follows live audio, and <strong>MIDI-DDSP</strong> generates expression inside a model for the instruments it was trained on. Quill stores the way of playing as an asset that new melodies and other timbres can reuse. I designed and built it independently, including real-time MIDI input and one-click behavior capture.</p>
+<p>A conventional sampler keeps sound and performance together and plays them back. <strong>Timbre transfer</strong> follows live audio, and <strong>MIDI-DDSP</strong> generates expression inside a model for the instruments it was trained on. Quill stores the way of playing as an asset that new melodies and other timbres can reuse. I designed and built it independently, including real-time MIDI input and one-click behavior capture.</p>
 <h2>Listen</h2>
-<p>One folk melody, three timbres by four behavior sources. Rows fix the timbre, columns fix the behavior.</p>
+<p>One folk melody, three timbres by three behavior sources. Rows fix the timbre, columns fix the behavior.</p>
 <div aria-label="Timbre by behavior listening matrix" class="quill-matrix" role="group">
 <span class="qm-corner">Timbre ↓ · Behavior →</span>
-<span class="qm-head">Violin</span><span class="qm-head">Trumpet</span><span class="qm-head">Guitar</span><span class="qm-head">Glass</span>
+<span class="qm-head">Violin</span><span class="qm-head">Trumpet</span><span class="qm-head">Glass</span>
 <span class="qm-row">Violin</span>
 <button aria-label="Violin timbre, violin behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/folk_violinT_violinB.wav" type="button">▶</button>
 <button aria-label="Violin timbre, trumpet behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_violinT_trumpetB.wav" type="button">▶</button>
-<button aria-label="Violin timbre, guitar behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_violinT_guitarB.wav" type="button">▶</button>
 <button aria-label="Violin timbre, glass behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_violinT_glassB.wav" type="button">▶</button>
 <span class="qm-row">Trumpet</span>
 <button aria-label="Trumpet timbre, violin behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_trumpetT_violinB.wav" type="button">▶</button>
 <button aria-label="Trumpet timbre, trumpet behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/folk_trumpetT_trumpetB.wav" type="button">▶</button>
-<button aria-label="Trumpet timbre, guitar behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_trumpetT_guitarB.wav" type="button">▶</button>
 <button aria-label="Trumpet timbre, glass behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_trumpetT_glassB.wav" type="button">▶</button>
 <span class="qm-row">Glass</span>
 <button aria-label="Glass timbre, violin behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_glassT_violinB.wav" type="button">▶</button>
 <button aria-label="Glass timbre, trumpet behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_glassT_trumpetB.wav" type="button">▶</button>
-<button aria-label="Glass timbre, guitar behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_glassT_guitarB.wav" type="button">▶</button>
 <button aria-label="Glass timbre, glass behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/folk_glassT_glassB.wav" type="button">▶</button>
 </div>
 <p class="qm-note">Outlined cells use the timbre’s own behavior.</p>
@@ -118,9 +119,13 @@
 <div class="proj-content">
 <p><strong>Render.</strong> f0 and loudness drive the chosen timbre, with a 20 ms crossfade between notes. In offline rendering, a spectral timbre also follows the brightness and noisiness curves.</p>
 <h2>Using Quill</h2>
+<div class="quill-platform" role="note" aria-label="Platform support">
+<h3>Which computers it runs on</h3>
+<p>I build and test Quill on a Mac (M2, macOS 15), and that is the stable version. <strong>I have never run it on Windows.</strong> I have not run the app on Linux either, but the tests for the core algorithms run on Ubuntu in CI. If you want to try it, please use a Mac.</p>
+</div>
 <p>Capture takes up to 60 seconds from the microphone, a file, or one stem that <strong>Demucs</strong> separates from a song. Texture mode keeps unpitched sounds such as rain as a timbre only. One save stores both assets.</p>
 <figure class="quill-app">
-<a href="images/quill-cover.jpg" target="_blank" rel="noopener" aria-label="Open the desktop prototype screenshot at full size"><img alt="Quill desktop prototype showing capture analysis, a piano roll, sound controls and an on-screen keyboard" decoding="async" height="1200" loading="lazy" src="images/quill-cover.jpg" width="1600"/></a>
+<a href="images/quill_app.jpg" target="_blank" rel="noopener" aria-label="Open the desktop app screenshot at full size"><img alt="Quill desktop app showing capture, timbre and behavior selection, sound controls, a piano roll and an on-screen keyboard" decoding="async" height="1600" loading="lazy" src="images/quill_app.jpg" width="2560"/></a>
 <figcaption>The desktop app. Select the image to open it at full size.</figcaption>
 </figure>
 <p>On the keyboard, a <strong>gesture interpreter</strong> plays overlapping keys within two semitones as legato and wider overlaps as slides, turns three notes within 80 ms into a strum, and maps the mod wheel to vibrato depth. With a behavior library selected, each key press retrieves a trajectory instead. Brightness, Air / Noise, the envelope and an LFO shape the tone. In the piano roll, each note takes a label, playback uses the current timbre and behavior pair, and the result exports as MIDI or WAV. Baking a DDSP timbre takes about four minutes on an Apple M2.</p>
@@ -129,18 +134,18 @@
 <li><strong>Real-time engine:</strong> Python with NumPy and Numba, sounddevice and python-rtmidi. PyTorch and librosa stay out of the audio callback.</li>
 <li><strong>Analysis:</strong> PESTO, pYIN, librosa and Demucs.</li>
 <li><strong>Neural timbre:</strong> DDSP in PyTorch with a multi-scale spectral loss.</li>
-<li><strong>App:</strong> pywebview with an HTML and JavaScript interface, and a local FastAPI render service.</li>
+<li><strong>App:</strong> pywebview with an HTML and JavaScript interface.</li>
 </ul>
 <h2>Evaluation</h2>
 <p><strong>Separation.</strong> Across violin, trumpet and guitar, all <strong>12 of 12</strong> source-attribution checks passed: pitch modulation, drift and RMS followed the behavior source, and <strong>MFCCs</strong> followed the timbre source.</p>
-<p><strong>Listening.</strong> In a pre-registered study with <strong>19 listeners</strong>, all 19 rated retrieved behavior more human-like than none, and <strong>109 of 114</strong> cross-instrument ABX answers identified the behavior source.</p>
+<p><strong>Listening.</strong> In a pre-specified study with <strong>19 listeners</strong>, all 19 chose retrieved behavior as more human-like than none, and <strong>109 of 114</strong> cross-instrument ABX answers identified the behavior source.</p>
 <p><strong>The label’s effect.</strong> Rendering 29 notes twice, changing only plain to vibrato, raised vibrato-band energy by a median of 7.0 times in the control signal and 4.7 times in the audio. The label rules produce most of it: without them the ratio is 1.55.</p>
 <p><strong>Small data.</strong> The glass timbre and its 24-note library come from about 82 seconds of rubbed glass (decent|SAMPLES Wine Glasses). Held-out takes reconstruct at a spectral loss of 7.1, against 12.1 to 13.2 through the violin and trumpet models.</p>
 <h2>Findings and next steps</h2>
-<p><strong>Naturalness depends on how notes connect.</strong> Listeners rated MIDI-DDSP more natural (median 5 against 4, on different melodies), and on one melody 16 of 19 found a parametric behavior model more natural than retrieval. Compared with the recordings, the difference lies between notes: violinists dip a median of 10.9 dB at a note change, Quill’s renders 6.6 to 8.0 dB. Retrieval does not yet condition on note connection.</p>
-<p><strong>Where playing transfers.</strong> A violin-trained predictor finds where a trumpeter detaches notes as well as a trumpet-trained one (AUC 0.86 against 0.84), while the depth of detachment stays instrument-specific (error 11.7 against 7.6 dB). The next step is note connection as a fourth retrieval condition, with its depth calibrated to the receiving timbre.</p>
+<p><strong>Quill joins notes that players detach.</strong> Listeners rated MIDI-DDSP more natural (median 5 against 4, on different melodies), and on one melody 16 of 19 found an earlier parametric behavior model more natural than retrieval. On three violin phrases, the loudness dip at a note change had a median of 9.9 to 16.4 dB in the recordings and 6.6 to 8.0 dB in Quill’s renders. The library holds such dips in its energy curves, but retrieval does not select for them.</p>
+<p><strong>Where playing transfers.</strong> A violin-trained predictor finds where a trumpeter detaches notes as well as a trumpet-trained one (AUC 0.86 against 0.84), while the depth of detachment stays instrument-specific (error 11.7 against 7.6 dB). Next I want to let a musician edit the onset, release and transition of each note, and then test which of these a new timbre can take over.</p>
 <p><strong>Error is not the target.</strong> The average curve for each label has a lower error than retrieval and no vibrato, so behavior is judged by listening and by how note boundaries are distributed.</p>
-<p><strong>Scope.</strong> Behavior libraries and DDSP timbres need pitched, monophonic sources, and the neural output is 16 kHz.</p>
+<p><strong>Scope.</strong> Behavior libraries and DDSP timbres need pitched, monophonic sources. The neural output is 16 kHz, and the audio is not yet at production quality. Inside a phrase, Quill connects every note by default, so short detached notes come out legato.</p>
 </div>
 <div class="proj-paper">
 <h3><a href="https://ismir2026program.ismir.net/lbd_613.html#details" target="_blank">Quill: Learning Timbre and Performance Behavior as Separate, Swappable Assets</a></h3>
