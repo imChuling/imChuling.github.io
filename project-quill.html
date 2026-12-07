@@ -82,11 +82,7 @@
 <div class="proj-content">
 <h2>Overview</h2>
 <p>Quill is a desktop instrument that lets musicians reuse the sound of an instrument and the way it is played independently. From a short monophonic recording, it captures two assets: <strong>a timbre</strong> and <strong>a library of note-level behaviors</strong>. A new MIDI melody can pair any behavior library with any compatible timbre, <strong>without retraining</strong>.</p>
-<p>A conventional sampler keeps sound and performance together and plays them back. <strong>Timbre transfer</strong> follows live audio, and <strong>MIDI-DDSP</strong> generates expression inside a model for the instruments it was trained on. Quill stores the way of playing as an asset that new melodies and other timbres can reuse. I designed and built it independently, including real-time MIDI input and one-click behavior capture.</p>
-<div class="quill-platform quill-current">
-<h3>This page is the current version</h3>
-<p>The Let’s Build entry of October 2026 describes an earlier version of Quill, a browser tool for Audiotool. That version is retired and its live link no longer works. Quill is now a desktop app, evaluated in an <a href="https://ismir2026program.ismir.net/lbd_613.html#details" target="_blank" rel="noopener">ISMIR 2026 Late-Breaking Demo paper</a>. This page and the <a href="https://github.com/imChuling/quill" target="_blank" rel="noopener">source code</a> describe it as it is now.</p>
-</div>
+<p>A sampler plays back sound and performance together. <strong>Timbre transfer</strong> follows live audio, and <strong>MIDI-DDSP</strong> generates expression inside a model for the instruments it was trained on. Quill stores the way of playing as a reusable asset. I designed and built it independently.</p>
 <h2>Listen</h2>
 <p>One folk melody, three timbres by three behavior sources. Rows fix the timbre, columns fix the behavior. The clips are rendered as the desktop app renders them.</p>
 <div aria-label="Timbre by behavior listening matrix" class="quill-matrix" role="group">
@@ -110,7 +106,7 @@
 <figure class="qm-viz" data-curves="assets/quill/curves_folk_app.json" data-row="glass" data-focus="violin">
 <figcaption class="qm-viz-top"><span class="qm-viz-now">Glass timbre</span><span class="qm-viz-legend"></span></figcaption>
 <canvas aria-label="Pitch and loudness curves of the three clips in the selected row" role="img"></canvas>
-<p class="qm-viz-note">Each line is measured from the audio. The upper lane shows how far the pitch sits from the written note: vibrato is a wave, a held note is flat, a slide is a ramp. The lower lane shows loudness, where a dip marks a note change. Press a cell to hear it and follow it here; the other two behaviors stay in the background for comparison.</p>
+<p class="qm-viz-note">Upper lane: pitch deviation from the written note. Lower lane: loudness. Press a cell to hear it and see its curves against the other two behaviors.</p>
 </figure>
 <!-- Made with Quill: reserved for a 30 to 60 second piece made by the author with Quill. Keep hidden until the piece exists.
 <h2>Made with Quill</h2>
@@ -129,13 +125,10 @@
 <p class="ai-note">AI disclosure: the icons in this figure were generated with GPT-6.2 Astra.</p>
 </figure>
 <div class="proj-content">
-<p><strong>Spectral core.</strong> <strong>PESTO</strong> estimates f0. <strong>Parabolic peak interpolation</strong> on an STFT measures up to 60 harmonics per frame, and the residual becomes a 40-band noise envelope. An additive synthesizer in <strong>NumPy and Numba</strong> plays it from MIDI, resampling the spectral envelope so formants stay in place. Sixteen voices render a 256-sample block in a median of 2.65 ms (budget 5.8 ms, Apple M2).</p>
-<p><strong>Behavior library.</strong> Each note stores <strong>four 48-point trajectories</strong> (pitch deviation, energy, brightness, noisiness), a label (<strong>plain, vibrato or slide</strong>) and six context features: pitch, duration, the gaps before and after, and phrase position.</p>
-<p><strong>Neural timbre.</strong> For rendering and export, a <strong>DDSP harmonic-plus-noise</strong> model (MLP and GRU decoder, <strong>494,718 parameters</strong>) maps f0 and loudness to 60 harmonic and 65 noise-band amplitudes at 16 kHz.</p>
+<p><strong>Spectral core.</strong> An additive synthesizer in <strong>NumPy and Numba</strong> plays up to 60 harmonics and a noise envelope from MIDI in real time (median 2.65 ms per block, Apple M2). Each note in the behavior library stores <strong>four 48-point trajectories</strong> (pitch deviation, energy, brightness, noisiness) and a label (<strong>plain, vibrato or slide</strong>). For offline rendering, a <strong>DDSP harmonic-plus-noise</strong> model (<strong>494,718 parameters</strong>) maps f0 and loudness to harmonic and noise-band amplitudes at 16 kHz.</p>
 <h2>Pipeline</h2>
-<p><strong>Segment and label.</strong> <strong>pYIN</strong> tracks f0, and note boundaries combine onsets with f0 steps so legato note changes are split too. A range under 30 cents is plain, a mostly one-way drift above 60 cents is a slide, and four or more direction changes make a vibrato.</p>
-<p><strong>Retrieve.</strong> <strong>Articulation-conditioned nearest-neighbor retrieval</strong> gives each MIDI note the closest recorded note with the same label, by Euclidean distance over the standardized context features. The app then reranks the eight nearest for smoother joins.</p>
-<p><strong>Adapt.</strong> Trajectories are resampled to the note length at 250 frames per second, adding or removing whole vibrato cycles to keep the recorded rate. Label rules finish the pitch: a 3 Hz low-pass for plain notes, drift removal below 2 Hz for vibrato, and the score’s interval for slides.</p>
+<p><strong>Segment, label, retrieve.</strong> <strong>pYIN</strong> tracks f0, note boundaries combine onsets with f0 steps, and each note is labelled plain, vibrato or slide by its pitch contour. <strong>Articulation-conditioned nearest-neighbor retrieval</strong> gives each MIDI note the closest recorded note with the same label.</p>
+<p><strong>Adapt and render.</strong> Trajectories are resampled to the note length, adding or removing whole vibrato cycles to keep the recorded rate. Label rules finish the pitch. f0 and loudness then drive the chosen timbre, with a 20 ms crossfade between notes.</p>
 </div>
 <figure class="proj-cover">
 <div class="quill-architecture-frame"><a href="images/quill_articulation.png" target="_blank" rel="noopener" aria-label="Open the articulation example at full size"><img alt="The same C4 to D4 phrase rendered three times with the D4 label set to plain, vibrato and slide: the retrieved pitch trajectory, the label rule applied to it, the output pitch over the full phrase, and a close-up of D4 within plus or minus 40 cents" loading="lazy" src="images/quill_articulation.png" width="2400" height="715"/></a></div>
@@ -143,25 +136,13 @@
 <p class="ai-note">AI disclosure: the icons in this figure were generated with GPT-6.2 Astra.</p>
 </figure>
 <div class="proj-content">
-<p><strong>Render.</strong> f0 and loudness drive the chosen timbre, with a 20 ms crossfade between notes. In offline rendering, a spectral timbre also follows the brightness and noisiness curves.</p>
 <h2>Using Quill</h2>
-<div class="quill-platform" role="note" aria-label="Platform support">
-<h3>Which computers it runs on</h3>
-<p>I build and test Quill on a Mac (M2, macOS 15), and that is the stable version. <strong>I have never run it on Windows.</strong> I have not run the app on Linux either, but the tests for the core algorithms run on Ubuntu in CI. If you want to try it, please use a Mac.</p>
-</div>
-<p>Capture takes up to 60 seconds from the microphone, a file, or one stem that <strong>Demucs</strong> separates from a song. Texture mode keeps unpitched sounds such as rain as a timbre only. One save stores both assets.</p>
+<p>Capture takes up to 60 seconds from the microphone, a file, or one stem that <strong>Demucs</strong> separates from a song.</p>
 <figure class="quill-app">
 <a href="images/quill_app.jpg" target="_blank" rel="noopener" aria-label="Open the desktop app screenshot at full size"><img alt="Quill desktop app showing capture, timbre and behavior selection, sound controls, a piano roll and an on-screen keyboard" decoding="async" height="1600" loading="lazy" src="images/quill_app.jpg" width="2560"/></a>
 <figcaption>The desktop app. Select the image to open it at full size.</figcaption>
 </figure>
-<p>On the keyboard, a <strong>gesture interpreter</strong> plays overlapping keys within two semitones as legato and wider overlaps as slides, turns three notes within 80 ms into a strum, and maps the mod wheel to vibrato depth. With a behavior library selected, each key press retrieves a trajectory instead. Brightness, Air / Noise, the envelope and an LFO shape the tone. In the piano roll, each note takes a label, playback uses the current timbre and behavior pair, and the result exports as MIDI or WAV. Baking a DDSP timbre takes about four minutes on an Apple M2.</p>
-<h2>Tech stack</h2>
-<ul>
-<li><strong>Real-time engine:</strong> Python with NumPy and Numba, sounddevice and python-rtmidi. PyTorch and librosa stay out of the audio callback.</li>
-<li><strong>Analysis:</strong> PESTO, pYIN, librosa and Demucs.</li>
-<li><strong>Neural timbre:</strong> DDSP in PyTorch with a multi-scale spectral loss.</li>
-<li><strong>App:</strong> pywebview with an HTML and JavaScript interface.</li>
-</ul>
+<p>On the keyboard, a <strong>gesture interpreter</strong> maps overlapping keys to legato, slides and strums, and the mod wheel controls vibrato depth. With a behavior library loaded, each key press retrieves a trajectory. In the piano roll, each note takes a label, and the result exports as WAV.</p>
 <h2>Evaluation</h2>
 <p><strong>Separation.</strong> Across violin, trumpet and guitar, all <strong>12 of 12</strong> source-attribution checks passed: pitch modulation, drift and RMS followed the behavior source, and <strong>MFCCs</strong> followed the timbre source.</p>
 <p><strong>Listening.</strong> In a pre-specified study with <strong>19 listeners</strong>, all 19 chose retrieved behavior as more human-like than none, and <strong>109 of 114</strong> cross-instrument ABX answers identified the behavior source.</p>
@@ -169,7 +150,7 @@
 <p><strong>Small data.</strong> The glass timbre and its 24-note library come from about 82 seconds of rubbed glass (decent|SAMPLES Wine Glasses). Held-out takes reconstruct at a spectral loss of 7.1, against 12.1 to 13.2 through the violin and trumpet models.</p>
 <h2>Findings and reflection</h2>
 <p>I started with a library organized around what happens inside a note. It could give me a particular vibrato or slide, but when I heard a violinist separate two short notes I had no way to ask Quill for that gesture. My first instinct had been to improve the match between pitch curves. By that measure, averaging away the vibrato counted as an improvement. Listening to the ends of notes changed what I would build next.</p>
-<p><strong>Quill joins notes that players detach.</strong> On three violin phrases, the loudness dip at a note change had a median of 9.9 to 16.4 dB in the recordings and 6.6 to 8.0 dB in Quill’s renders. By default, Quill holds each note until the next onset unless the gap exceeds 80 ms. Inside a phrase it applies a light dip of about 7 dB even where a player would make a clean break. The library already captures some of that detachment: detached violin notes were 8 to 12 dB quieter at their edges. The retrieval query has no way to ask for this shape. Giving the renderer the player’s measured dip depths reduced the mean discrepancy from between 4.0 and 10.3 dB to between 1.7 and 3.9 dB. I could still hear the difference on short, detached notes.</p>
+<p><strong>Quill joins notes that players detach.</strong> On three violin phrases, the loudness dip at a note change had a median of 9.9 to 16.4 dB in the recordings and 6.6 to 8.0 dB in Quill’s renders. By default, Quill holds each note until the next onset and applies a light dip of about 7 dB even where a player would make a clean break. The library captures some of that detachment, but the retrieval query has no way to ask for it. Feeding the player’s measured dip depths back into the renderer closed most of the gap, though I could still hear the difference on short, detached notes.</p>
 <p><strong>Where playing transfers.</strong> A violin-trained predictor finds where a trumpeter detaches notes as well as a trumpet-trained one (AUC 0.86 against 0.84), while the depth of detachment stays instrument-specific (error 11.7 against 7.6 dB). Where the break falls is shared across instruments. How deep it goes is not.</p>
 <p><strong>Error is not the target.</strong> The average curve for each label has a lower pitch error than retrieval and no vibrato, so behavior is judged by listening and by how note boundaries are distributed, not by curve distance.</p>
 <p><strong>Naturalness.</strong> Listeners rated MIDI-DDSP more natural (median 5 against 4, on different melodies), and on one melody 16 of 19 found an earlier parametric behavior model more natural than retrieval.</p>
