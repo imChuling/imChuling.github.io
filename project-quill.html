@@ -35,6 +35,16 @@
 .quill-app img{display:block;width:100%;height:auto;border-radius:16px}
 .quill-app figcaption,.proj-cover figcaption{font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--muted);margin-top:.8rem}
 .qm-status{min-height:0;margin:0 !important;font-size:.78rem !important}
+.qm-viz{margin:.4rem 0 2rem;padding:1rem 1rem .6rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.45)}
+.qm-viz-top{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline;justify-content:space-between;margin:0 0 .4rem}
+.qm-viz-now{font-family:var(--display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.qm-viz-legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.qm-viz-legend span{display:inline-flex;align-items:center;gap:.35rem;opacity:.75}
+.qm-viz-legend span.on{opacity:1;color:var(--ink)}
+.qm-viz-legend i{width:.7rem;height:.18rem;border-radius:2px;display:inline-block}
+.qm-viz canvas{display:block;width:100%;height:250px}
+.proj-content p.qm-viz-note{font-size:.76rem;line-height:1.6;color:var(--muted);margin:.5rem 0 0}
+@media(max-width:520px){.qm-viz canvas{height:220px}.qm-viz{padding:.8rem .6rem .5rem}}
 .qm-status:not(:empty){margin-bottom:1rem !important}
 @media(max-width:420px){.quill-matrix{gap:.3rem;grid-template-columns:minmax(3.5rem,1.1fr) repeat(3,minmax(0,1fr))}.quill-matrix span{font-size:.61rem;letter-spacing:.03em}.qm-corner{font-size:.52rem !important}.proj-paper{margin-left:4vw;margin-right:4vw;padding:1.4rem}}
 
@@ -60,10 +70,9 @@
 <p class="subtitle">Play a wine glass with a violinist’s vibrato, or a trumpet with a guitarist’s slides.</p>
 <div class="proj-links hero-links">
 <a class="primary" href="https://ismir2026program.ismir.net/lbd_613.html#details" target="_blank">ISMIR Page ↗</a>
+<a class="secondary" href="https://drive.google.com/file/d/1T-xpCgprzWNexR4w1brNqdwwANoDMJFM/view?usp=sharing" target="_blank">Technical Report ↗</a>
 <a class="secondary" href="https://github.com/imChuling/quill" target="_blank">Source Code ↗</a>
-<!-- Technical Report: hidden. The report is kept offline; if this link is shown again, replace the Drive PDF with the corrected version first
-<a class="secondary" href="https://drive.google.com/file/d/1X0hPhQCt_ArrlNl2EwzZOXuGCRSc6ptn/view" target="_blank">Technical Report ↗</a>
--->
+<a class="secondary" href="https://drive.google.com/file/d/1d9Se7kyj9H-O8tHFfyPHY9vvaq4XknEG/view?usp=sharing" target="_blank">Research Proposal ↗</a>
 </div>
 </div>
 <div class="proj-video">
@@ -74,26 +83,43 @@
 <h2>Overview</h2>
 <p>Quill is a desktop instrument that lets musicians reuse the sound of an instrument and the way it is played independently. From a short monophonic recording, it captures two assets: <strong>a timbre</strong> and <strong>a library of note-level behaviors</strong>. A new MIDI melody can pair any behavior library with any compatible timbre, <strong>without retraining</strong>.</p>
 <p>A conventional sampler keeps sound and performance together and plays them back. <strong>Timbre transfer</strong> follows live audio, and <strong>MIDI-DDSP</strong> generates expression inside a model for the instruments it was trained on. Quill stores the way of playing as an asset that new melodies and other timbres can reuse. I designed and built it independently, including real-time MIDI input and one-click behavior capture.</p>
+<div class="quill-platform quill-current">
+<h3>This page is the current version</h3>
+<p>The Let’s Build entry of October 2026 describes an earlier version of Quill, a browser tool for Audiotool. That version is retired and its live link no longer works. Quill is now a desktop app, evaluated in an <a href="https://ismir2026program.ismir.net/lbd_613.html#details" target="_blank" rel="noopener">ISMIR 2026 Late-Breaking Demo paper</a>. This page and the <a href="https://github.com/imChuling/quill" target="_blank" rel="noopener">source code</a> describe it as it is now.</p>
+</div>
 <h2>Listen</h2>
-<p>One folk melody, three timbres by three behavior sources. Rows fix the timbre, columns fix the behavior.</p>
+<p>One folk melody, three timbres by three behavior sources. Rows fix the timbre, columns fix the behavior. The clips are rendered as the desktop app renders them.</p>
 <div aria-label="Timbre by behavior listening matrix" class="quill-matrix" role="group">
 <span class="qm-corner">Timbre ↓ · Behavior →</span>
 <span class="qm-head">Violin</span><span class="qm-head">Trumpet</span><span class="qm-head">Glass</span>
 <span class="qm-row">Violin</span>
-<button aria-label="Violin timbre, violin behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/folk_violinT_violinB.wav" type="button">▶</button>
-<button aria-label="Violin timbre, trumpet behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_violinT_trumpetB.wav" type="button">▶</button>
-<button aria-label="Violin timbre, glass behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_violinT_glassB.wav" type="button">▶</button>
+<button aria-label="Violin timbre, violin behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/app/folk_violinT_violinB.wav" type="button">▶</button>
+<button aria-label="Violin timbre, trumpet behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/app/folk_violinT_trumpetB.wav" type="button">▶</button>
+<button aria-label="Violin timbre, glass behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/app/folk_violinT_glassB.wav" type="button">▶</button>
 <span class="qm-row">Trumpet</span>
-<button aria-label="Trumpet timbre, violin behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_trumpetT_violinB.wav" type="button">▶</button>
-<button aria-label="Trumpet timbre, trumpet behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/folk_trumpetT_trumpetB.wav" type="button">▶</button>
-<button aria-label="Trumpet timbre, glass behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_trumpetT_glassB.wav" type="button">▶</button>
+<button aria-label="Trumpet timbre, violin behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/app/folk_trumpetT_violinB.wav" type="button">▶</button>
+<button aria-label="Trumpet timbre, trumpet behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/app/folk_trumpetT_trumpetB.wav" type="button">▶</button>
+<button aria-label="Trumpet timbre, glass behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/app/folk_trumpetT_glassB.wav" type="button">▶</button>
 <span class="qm-row">Glass</span>
-<button aria-label="Glass timbre, violin behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_glassT_violinB.wav" type="button">▶</button>
-<button aria-label="Glass timbre, trumpet behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/folk_glassT_trumpetB.wav" type="button">▶</button>
-<button aria-label="Glass timbre, glass behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/folk_glassT_glassB.wav" type="button">▶</button>
+<button aria-label="Glass timbre, violin behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/app/folk_glassT_violinB.wav" type="button">▶</button>
+<button aria-label="Glass timbre, trumpet behavior" aria-pressed="false" class="qm-play" data-src="assets/quill/app/folk_glassT_trumpetB.wav" type="button">▶</button>
+<button aria-label="Glass timbre, glass behavior" aria-pressed="false" class="qm-play is-own" data-src="assets/quill/app/folk_glassT_glassB.wav" type="button">▶</button>
 </div>
 <p class="qm-note">Outlined cells use the timbre’s own behavior.</p>
 <p aria-live="polite" class="qm-status" role="status"></p>
+<figure class="qm-viz" data-curves="assets/quill/curves_folk_app.json" data-row="glass" data-focus="violin">
+<figcaption class="qm-viz-top"><span class="qm-viz-now">Glass timbre</span><span class="qm-viz-legend"></span></figcaption>
+<canvas aria-label="Pitch and loudness curves of the three clips in the selected row" role="img"></canvas>
+<p class="qm-viz-note">Each line is measured from the audio. The upper lane shows how far the pitch sits from the written note: vibrato is a wave, a held note is flat, a slide is a ramp. The lower lane shows loudness, where a dip marks a note change. Press a cell to hear it and follow it here; the other two behaviors stay in the background for comparison.</p>
+</figure>
+<!-- Made with Quill: reserved for a 30 to 60 second piece made by the author with Quill. Keep hidden until the piece exists.
+<h2>Made with Quill</h2>
+<p>[One or two sentences by the author: what the piece is, which timbres and whose playing it uses.]</p>
+<figure class="qm-viz">
+<audio controls preload="none" src="assets/quill/piece/made_with_quill.wav"></audio>
+<p class="qm-viz-note">[Credits: timbres, behavior libraries, what was done outside Quill (arrangement, mixing).]</p>
+</figure>
+-->
 <h2>System architecture</h2>
 <p>One take can feed three assets: a spectral timbre that plays at once, a behavior library when the take has two or more notes, and a DDSP timbre when it lasts 8 seconds or more. Every timbre takes the same controls, <strong>f0 and loudness</strong>, so any behavior library can drive it without a learned adapter.</p>
 </div>
@@ -162,15 +188,67 @@
 <script>
 (()=>{const player=new Audio();let current=null;
 const status=document.querySelector('.qm-status');
-const stop=()=>{if(current){current.classList.remove('is-playing');current.textContent='▶';current.setAttribute('aria-pressed','false');current=null;}};
+const viz=document.querySelector('.qm-viz');
+const canvas=viz&&viz.querySelector('canvas');
+const label=viz&&viz.querySelector('.qm-viz-now');
+const COLORS={violin:'#5A6880',trumpet:'#B0763A',glass:'#3F8A86',guitar:'#8A5A8A'};
+const NAMES={violin:'Violin',trumpet:'Trumpet',glass:'Glass',guitar:'Guitar'};
+let data=null,row=viz?viz.dataset.row:null,focus=viz&&viz.dataset.focus?`folk_${viz.dataset.row}T_${viz.dataset.focus}B`:null,raf=0;
+const parse=src=>{const m=/([a-z]+)_([a-z]+)T_([a-z]+)B\.wav$/.exec(src||'');return m?{key:`${m[1]}_${m[2]}T_${m[3]}B`,timbre:m[2],behavior:m[3]}:null;};
+const rowKeys=()=>[...document.querySelectorAll('.qm-play')].map(b=>parse(b.dataset.src)).filter(p=>p&&p.timbre===row);
+function draw(t){
+  if(!data||!canvas)return;
+  const dpr=window.devicePixelRatio||1,W=canvas.clientWidth,H=canvas.clientHeight;
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);}
+  const g=canvas.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const css=getComputedStyle(document.documentElement);
+  const ink=css.getPropertyValue('--muted').trim()||'#63646A',line='rgba(38,39,44,.12)';
+  const padL=64,padR=10,gap=34,top=26,pH=Math.round((H-top-gap-22)*0.55),lH=H-top-gap-22-pH;
+  const n=Math.max(...Object.values(data.clips).map(c=>c.db.length)),dur=n/data.fps;
+  const X=s=>padL+(W-padL-padR)*s/dur;
+  const lanes=[{y0:top,h:pH,lo:-60,hi:60,ticks:[-50,0,50],unit:'¢',title:'Pitch, cents from the written note'},
+               {y0:top+pH+gap,h:lH,lo:-40,hi:0,ticks:[-40,-20,0],unit:'dB',title:'Loudness'}];
+  g.font='11px "JetBrains Mono", monospace';g.textBaseline='middle';
+  lanes.forEach(L=>{
+    g.fillStyle=ink;g.textAlign='left';g.fillText(L.title,padL,L.y0-14);
+    L.ticks.forEach(v=>{const y=L.y0+L.h*(L.hi-v)/(L.hi-L.lo);g.strokeStyle=line;g.lineWidth=1;g.beginPath();g.moveTo(padL,y);g.lineTo(W-padR,y);g.stroke();g.textAlign='right';g.fillText(`${v>0?'+':''}${v} ${L.unit}`,padL-6,y);});
+  });
+  // note boundaries from the score
+  g.strokeStyle=line;(data.notes||[]).forEach(nt=>{const x=X(nt.start);g.beginPath();g.moveTo(x,top);g.lineTo(x,top+pH);g.stroke();});
+  const keys=rowKeys();
+  const order=keys.filter(k=>k.key!==focus).concat(keys.filter(k=>k.key===focus));
+  order.forEach(k=>{const c=data.clips[k.key];if(!c)return;const on=!focus||k.key===focus;
+    g.strokeStyle=COLORS[k.behavior]||ink;g.globalAlpha=on?1:.28;g.lineWidth=on?1.8:1.2;
+    [[c.cents,lanes[0]],[c.db,lanes[1]]].forEach(([arr,L])=>{g.beginPath();let pen=false,prev=null;
+      arr.forEach((v,i)=>{if(v===null||v===undefined){pen=false;prev=null;return;}
+        if(L===lanes[0]&&prev!==null&&Math.abs(v-prev)>60)pen=false;prev=v;
+        const cv=Math.max(L.lo,Math.min(L.hi,v)),x=X(i/data.fps),y=L.y0+L.h*(L.hi-cv)/(L.hi-L.lo);
+        if(pen)g.lineTo(x,y);else{g.moveTo(x,y);pen=true;}});g.stroke();});
+  });
+  g.globalAlpha=1;
+  if(t!=null){const x=X(Math.min(t,dur));g.strokeStyle='#26272C';g.lineWidth=1;g.beginPath();g.moveTo(x,top-2);g.lineTo(x,H-20);g.stroke();}
+  g.fillStyle=ink;g.textAlign='right';g.fillText(`${dur.toFixed(1)} s`,W-padR,H-8);g.textAlign='left';g.fillText('0 s',padL,H-8);
+}
+function legend(){
+  if(!viz)return;const box=viz.querySelector('.qm-viz-legend');if(!box)return;
+  box.innerHTML=rowKeys().map(k=>`<span class="${k.key===focus?'on':''}"><i style="background:${COLORS[k.behavior]}"></i>${NAMES[k.behavior]} playing</span>`).join('');
+  if(label)label.textContent=`${NAMES[row]||''} timbre`;
+}
+const tick=()=>{draw(player.currentTime);if(!player.paused)raf=requestAnimationFrame(tick);};
+const stop=()=>{if(current){current.classList.remove('is-playing');current.textContent='▶';current.setAttribute('aria-pressed','false');current=null;}cancelAnimationFrame(raf);draw(null);};
 player.addEventListener('ended',stop);
+player.addEventListener('play',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);});
 player.addEventListener('error',()=>{stop();status.textContent='This clip could not load. Please try another pairing.';});
 document.querySelectorAll('.qm-play').forEach(b=>b.addEventListener('click',()=>{
   if(current===b){player.pause();stop();return;}
   player.pause();stop();status.textContent='';player.src=b.dataset.src;
+  const p=parse(b.dataset.src);if(p){row=p.timbre;focus=p.key;legend();draw(0);}
   current=b;b.classList.add('is-playing');b.textContent='■';b.setAttribute('aria-pressed','true');
   player.play().catch(()=>{if(current===b){stop();status.textContent='Playback could not start. Please try this pairing again.';}});
-}));})();
+}));
+if(viz){fetch(viz.dataset.curves).then(r=>r.json()).then(d=>{data=d;legend();draw(null);}).catch(()=>{viz.hidden=true;});
+  new ResizeObserver(()=>draw(player.paused?null:player.currentTime)).observe(canvas);}
+})();
 </script>
 </body>
 </html>
