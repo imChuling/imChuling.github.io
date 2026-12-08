@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/shared.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},4000)}</script>
 <style>
 body{cursor:none}
 
@@ -106,6 +107,23 @@ html.sheet-open body>nav{opacity:0;pointer-events:none;transition:opacity .4s}
 .hero{padding:clamp(6rem,8.5vh,7rem) 4vw 3rem;max-width:1500px;margin:0 auto;overflow:hidden;scroll-margin-top:5rem}
 .hero-identity{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;margin-bottom:1.8rem}
 .hero-name{font:400 clamp(2rem,3vw,2.8rem)/1 var(--stamp);letter-spacing:.01em}
+/* opening : the name rises letter by letter, the three headline lines rise in turn while their photo strips open,
+   then the rest of the hero fades in. Only while <html> carries .intro, so without scripts everything simply shows */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-name .glyphs{display:inline-flex}
+.hero-name .g{display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.hero-name .g span{display:inline-block}
+.intro .hero-name .g span{transform:translateY(114%);transition:transform 1.05s cubic-bezier(.22,1,.36,1) calc(.1s + var(--i)*.04s)}
+.intro .h-line{overflow:hidden}
+.intro .h-line.free{overflow:visible}
+.intro .h-line .txt{transform:translateY(118%);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.intro .h-line .strip{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,1,.36,1) .15s}
+.intro .h-line:nth-child(odd) .strip{transform-origin:right}
+.intro .hero-kicker{opacity:0;transition:opacity .8s .3s}
+.intro .hero-sub,.intro .hero-research{opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s cubic-bezier(.22,1,.36,1)}
+.intro .hero-sub{transition-delay:.55s}.intro .hero-research{transition-delay:.7s}
+.intro .hero.hero-ready .hero-name .g span,.intro .h-line.in .txt,.intro .h-line.in .strip{transform:none}
+.intro .hero.hero-ready .hero-kicker,.intro .hero.hero-ready .hero-sub,.intro .hero.hero-ready .hero-research{opacity:1;transform:none}
 .hero-kicker{font:400 .72rem/1.8 var(--display);letter-spacing:.17em;color:var(--muted)}
 .hero-title{font-weight:400;margin:0}
 .h-line{display:flex;align-items:center;gap:1.4rem;margin-bottom:.6rem}
@@ -500,8 +518,15 @@ section{padding:9rem 4vw}
 
 /* ---------- about-me strip ---------- */
 .me-wrap{position:relative;padding:0;border-top:1px solid var(--line)}
-/* the last section is as tall as what it holds, so a tall window shows the section before it rather than empty paper */
 .me{display:flex;align-items:center;padding:8rem 4vw 5rem}
+/* the last section holds still at the bottom of the screen for a short stretch while the page above moves on.
+   It is anchored to the bottom, not the top, so the stretch ends with the section sitting right on the footer
+   and a tall window never shows empty paper under it */
+@media(min-width:881px){
+ .me-scroll::before{content:'';display:block;height:var(--hold,25vh)}
+ .me{position:sticky;bottom:0}
+ #contact{scroll-margin-top:calc(5rem - var(--hold,25vh))}
+}
 .me .shell{width:100%;display:grid;grid-template-columns:.8fr 1.2fr;gap:2.5rem 5rem;align-items:center}
 @media(max-width:880px){.me{padding:5rem 4vw}}
 .me-photo{aspect-ratio:3/4;border-radius:24px;overflow:hidden;position:relative;max-width:380px;box-shadow:0 4px 16px rgba(24,21,31,.06),0 24px 56px -20px rgba(24,21,31,.24);transition:box-shadow 1.4s cubic-bezier(.22,1,.36,1)}
@@ -583,7 +608,7 @@ footer{
 <!-- ============ HERO : musical practice informs the technology ============ -->
 <header class="hero" id="top" aria-labelledby="hero-heading">
   <div class="hero-identity">
-    <p class="hero-name">Chuling Li</p>
+    <p class="hero-name" data-text="Chuling Li"><span class="sr-only">Chuling Li</span></p>
     <p class="hero-kicker">COMPUTER SCIENTIST&nbsp;· VOCALIST&nbsp;· KEYBOARDIST</p>
   </div>
   <h1 class="hero-title" id="hero-heading">
@@ -866,7 +891,7 @@ footer{
   </div>
 </footer>
 
-<script src="js/main.js?v=52"></script>
+<script src="js/main.js?v=54"></script>
 <script src="js/sheet.js?v=9"></script>
 <script type="module" src="assets/as-you-read/site-score.mjs?v=40"></script>
 </body>

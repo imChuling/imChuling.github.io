@@ -36,6 +36,32 @@ document.querySelectorAll('[data-hover],a').forEach(el=>{
     el.addEventListener('mouseleave',hide);
   });
 })();
+/* ============ opening : name, headline lines, then the rest of the hero ============ */
+(function(){
+  const name=document.querySelector('.hero-name');
+  if(name&&name.dataset.text){
+    const wrap=document.createElement('span');wrap.className='glyphs';wrap.setAttribute('aria-hidden','true');
+    [...name.dataset.text].forEach((ch,i)=>{
+      const g=document.createElement('span');g.className='g';
+      const t=document.createElement('span');t.textContent=ch===' '?'\u00a0':ch;t.style.setProperty('--i',i);
+      g.appendChild(t);wrap.appendChild(g);
+    });
+    name.appendChild(wrap);
+  }
+  const root=document.documentElement;
+  if(!root.classList.contains('intro'))return;
+  const lines=document.querySelectorAll('.h-line');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelector('.hero').classList.add('hero-ready');
+    lines.forEach((l,i)=>{
+      setTimeout(()=>l.classList.add('in'),120+i*160);
+      setTimeout(()=>l.classList.add('free'),120+i*160+1250);   /* release the mask once the line has landed */
+    });
+    /* once everything has landed the page no longer needs the entrance rules */
+    setTimeout(()=>root.classList.remove('intro'),2600);
+  }));
+})();
+
 /* ============ hero strips : parallax INSIDE the pill (never escapes its frame) ============ */
 addEventListener('scroll',()=>{
   if(REDUCE)return;
@@ -589,6 +615,23 @@ document.querySelectorAll('.rain').forEach(rainify);
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   addEventListener('resize',update);
   update();
+})();
+
+/* ============ About : how long it holds ============ */
+/* The section holds at the bottom of the screen while the page above moves on. When it is shorter than the window,
+   the hold is exactly the room left above it at the end of the page, so that room shows the end of Story, not empty paper */
+(function(){
+  const box=document.querySelector('.me-scroll'),me=document.querySelector('.me'),foot=document.querySelector('footer');
+  if(!box||!me)return;
+  function hold(){
+    const room=innerHeight-me.offsetHeight-(foot?foot.offsetHeight:0);
+    const h=room>0?Math.max(room,innerHeight*.15):innerHeight*.25;
+    document.getElementById('contact').style.setProperty('--hold',Math.round(h)+'px');
+  }
+  addEventListener('resize',hold);
+  addEventListener('load',hold);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hold);
+  hold();
 })();
 
 /* ============ nav : frosted glass on scroll, progress bar ============ */
