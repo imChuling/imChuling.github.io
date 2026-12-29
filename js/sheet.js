@@ -8,25 +8,22 @@
   document.body.appendChild(sheet);
   const body=sheet.querySelector('.sheet-body'),title=sheet.querySelector('.sheet-title');
   const styles=new Set();let open=false,players=[],scrollAt=0,ytReady=null,unmount=null;
-  /* a lifted page arrives without its scripts; the field guide is the one that needs its own */
+  /* A lifted page arrives without scripts. Mount its interactive elements explicitly. */
   const GUIDE=new URL('assets/as-you-read/wood-demo.mjs?v=8',document.baseURI).href;
   const dropGuide=()=>{if(unmount){try{unmount();}catch(e){}unmount=null;}};
-  /* audio clip buttons (the Quill listening matrix) : one clip at a time, and the score steps aside */
-  const clip=new Audio();let clipBtn=null;
+  const QUILL=new URL('js/quill-listen.js?v=14',document.baseURI).href;
+  let unmountQuill=null;
   function stopClip(){
-    if(!clipBtn)return;
-    clip.pause();clipBtn.classList.remove('is-playing');clipBtn.textContent='▶';clipBtn=null;
-    emit('score:duck',{on:false});
+    if(unmountQuill){unmountQuill();unmountQuill=null;}
   }
-  clip.addEventListener('ended',stopClip);
-  body.addEventListener('click',e=>{
-    const b=e.target.closest('.qm-play');if(!b)return;
-    if(clipBtn===b){stopClip();return;}
-    stopClip();
-    clip.src=b.dataset.src;clip.play().catch(()=>{});
-    clipBtn=b;b.classList.add('is-playing');b.textContent='■';
-    emit('score:duck',{on:true});
-  });
+  function wireQuill(){
+    const root=body.querySelector('.qm-listen');if(!root)return;
+    import(QUILL).then(m=>{
+      if(open&&root.isConnected)unmountQuill=m.mount(root);
+    }).catch(()=>{
+      root.querySelector('.qm-status').textContent='The listening panel could not load. Reload to try again.';
+    });
+  }
   function wireGuide(){
     const root=body.querySelector('[data-field-guide]');if(!root)return;
     import(GUIDE).then(m=>{if(open&&root.isConnected)unmount=m.mount(root);}).catch(()=>{});
@@ -37,7 +34,8 @@
   /* lift the page's own rules into the sheet, scoped, skipping global resets and the standalone chrome */
   const cssCache={};
   async function adoptStyles(doc,url){
-    const hrefs=[...doc.querySelectorAll('link[rel="stylesheet"]')].map(l=>new URL(l.getAttribute('href'),new URL(url,location.href)).href);
+    const hrefs=[...doc.querySelectorAll('link[rel="stylesheet"]')].map(l=>new URL(l.getAttribute('href'),new URL(url,location.href)).href)
+      .filter(h=>!doc.querySelector('.qm-listen')||new URL(h).hostname!=='fonts.googleapis.com'); // Quill uses the host fonts.
     const key=hrefs.join('|')+'#'+doc.querySelectorAll('style').length;
     if(styles.has(key))return;styles.add(key);
     const texts=await Promise.all(hrefs.map(async h=>cssCache[h]??(cssCache[h]=await (await fetch(h)).text())));
@@ -75,18 +73,31 @@
     if(!open)return;
     players=frames.map(f=>new YT.Player(f,{events:{onStateChange:e=>{
       const playing=players.some(p=>{try{return p.getPlayerState()===YT.PlayerState.PLAYING;}catch(x){return false;}});
+      if(playing && body.querySelector('.qm-listen'))emit('quill:video',{});
       emit('score:duck',{on:playing});
     }}}));
   }
 
   async function show(url,push){
-    const res=await fetch(url,{cache:'force-cache'});if(!res.ok){location.href=url;return;}
+    const revalidate=url==='project-quill.html'||url==='project-pocketproducer.html';
+    const res=await fetch(url,{cache:revalidate?'no-cache':'force-cache'});if(!res.ok){location.href=url;return;}
     const doc=new DOMParser().parseFromString(await res.text(),'text/html');
     await adoptStyles(doc,url);
     dropGuide();stopClip();
     title.textContent=(doc.querySelector('.proj-hero h1')||doc.querySelector('h1'))?.textContent||'';
     body.replaceChildren(...[...doc.body.children].filter(el=>!el.matches('.back,.proj-foot,script')));
-    body.querySelectorAll('a[href^="index.html"],a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();close();}));
+    body.querySelectorAll('a[href^="index.html"],a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      // Keep local reading links inside the open project, below the sticky header.
+      const section=a.hash.startsWith('#pp-') && document.getElementById(a.hash.slice(1));
+      if(section && body.contains(section)){
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+        e.preventDefault();
+        section.focus({preventScroll:true});
+        section.scrollIntoView({block:'start'});
+        return;
+      }
+      e.preventDefault();close();
+    }));
     /* outbound links open beside the portfolio so the score keeps playing here */
     body.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).origin!==location.origin){a.target='_blank';a.rel='noopener';}});
     /* next-project links stay inside the sheet */
@@ -101,7 +112,7 @@
     requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('is-open')));
     emit('score:detail',{open:true});
     sheet.querySelector('.sheet-back').focus({preventScroll:true});
-    wireVideos();wireGuide();
+    wireVideos();wireGuide();wireQuill();
   }
   function close(){
     if(!open)return;open=false;
@@ -122,6 +133,11 @@
     e.preventDefault();show(card.getAttribute('href'),true);
   },true);
   sheet.querySelector('.sheet-back').addEventListener('click',close);
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close();});
+  addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||!open||e.repeat||e.defaultPrevented)return;
+    // Let the browser dismiss the nested dialog before leaving the project.
+    if(sheet.querySelector('dialog[open]'))return;
+    close();
+  });
   addEventListener('popstate',e=>{if(e.state&&e.state.sheet)show(e.state.sheet,false);else if(open)close();});
 })();

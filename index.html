@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Chuling LI</title>
-<meta name="description" content="Chuling Li: Computer Science with AI student at the University of Nottingham, vocalist and keyboardist. Building tools that genuinely help musicians and exploring new ways to create and experience music.">
+<meta name="description" content="Chuling Li: Computer Science with AI student at the University of Nottingham, vocalist and keyboardist. I build tools for revisiting unfinished demos and bringing the phrasing of a recording into a new melody.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chuling Li">
 <meta property="og:title" content="Chuling LI">
-<meta property="og:description" content="Chuling Li: Computer Science with AI student at the University of Nottingham, vocalist and keyboardist. Building tools that genuinely help musicians and exploring new ways to create and experience music.">
+<meta property="og:description" content="Chuling Li: Computer Science with AI student at the University of Nottingham, vocalist and keyboardist. I build tools for revisiting unfinished demos and bringing the phrasing of a recording into a new melody.">
 <meta property="og:url" content="https://imchuling.github.io/">
 <meta property="og:image" content="https://imchuling.github.io/images/hero-music.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -91,6 +91,7 @@ nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;backg
 .sheet{position:fixed;inset:0;z-index:9000;overflow-y:auto;overscroll-behavior:contain;background:rgba(243,242,239,.94);-webkit-backdrop-filter:blur(22px) saturate(1.05);backdrop-filter:blur(22px) saturate(1.05);transform:translateY(4vh);opacity:0;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease}
 .sheet.is-open{transform:none;opacity:1}
 .sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:baseline;gap:1.4rem;padding:calc(1.4rem + env(safe-area-inset-top,0px)) 4vw 1rem;background:linear-gradient(to bottom,rgba(243,242,239,.92),rgba(243,242,239,0))}
+@media(min-width:681px){.sheet:has(.q-overview) .sheet-bar{background:linear-gradient(to bottom,var(--paper) 72%,rgba(243,242,239,0))}}
 .sheet-back{background:none;border:0;padding:.75rem 0;margin:-.75rem 0;cursor:pointer;color:var(--muted);font:400 .72rem var(--display);letter-spacing:.14em;text-transform:uppercase;transition:color .3s}
 .sheet-back:hover{color:var(--ink)}
 .sheet-title{font:400 .72rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -408,8 +409,13 @@ section{padding:9rem 4vw}
 .proj-desc{font-family:var(--mono);font-weight:300;font-size:.78rem;line-height:1.6;color:var(--muted);margin-top:.6rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 4 4;text-wrap:pretty}
 @media(max-width:640px){.proj-desc{text-align:left;hyphens:manual;-webkit-hyphens:manual}}
 .proj-card-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.proj-card-links span{font-family:var(--display);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:99px;background:var(--ink);color:var(--paper);cursor:pointer;transition:opacity .3s}
-.proj-card-links span:hover{opacity:.75}
+.quill-entry{position:relative}
+.quill-entry h3 a{color:inherit;text-decoration:none}
+.quill-entry h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.quill-entry a:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.quill-entry .proj-card-links a{position:relative;z-index:2;text-decoration:none}
+.proj-card-links span,.quill-entry .proj-card-links a{font-family:var(--display);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:99px;background:var(--ink);color:var(--paper);cursor:pointer;transition:opacity .3s}
+.proj-card-links span:hover,.quill-entry .proj-card-links a:hover{opacity:.75}
 .proj-card-go{
   width:clamp(28px,3vw,36px);height:clamp(28px,3vw,36px);border:1px solid var(--ink);border-radius:50%;
   display:grid;place-items:center;font-size:.8rem;color:var(--ink);flex-shrink:0;
@@ -617,7 +623,7 @@ footer{
     <span class="h-line perspective"><span class="txt">from a musician's perspective.</span></span>
   </h1>
   <div class="hero-sub">
-    <p>I'm a final-year <strong>Computer Science with Artificial Intelligence</strong> undergraduate at the University of Nottingham and perform as a <strong>vocalist and keyboardist</strong>. I'm interested in building tools that genuinely help musicians and exploring new ways for people to create and experience music. My research interests include <strong>audio signal processing</strong>, <strong>music information retrieval</strong>, and <strong>human-computer interaction</strong>.</p>
+    <p>I'm a final-year <strong>Computer Science with Artificial Intelligence</strong> undergraduate at the University of Nottingham and perform as a <strong>vocalist and keyboardist</strong>. I build tools that help musicians find connections between unfinished demos and carry the phrasing of one performance into another. My research interests include <strong>audio signal processing</strong>, <strong>music information retrieval</strong>, and <strong>human-computer interaction</strong>.</p>
     <div class="hero-actions">
       <a class="hero-action primary" href="#projects" data-hover>Explore my projects <span aria-hidden="true">↗</span></a>
       <a class="hero-action" href="#music" data-hover>Watch &amp; listen <span aria-hidden="true">↗</span></a>
@@ -664,20 +670,23 @@ footer{
     </div>
     <div class="proj-grid">
 
-      <a class="proj-card reveal" href="project-quill.html" data-hover>
+      <article class="proj-card reveal quill-entry" data-hover>
         <div class="proj-thumb">
           <div class="ph gear"><img src="images/quill-cover.jpg" alt="Quill" width="1600" height="1200" loading="lazy" decoding="async"></div>
         </div>
         <div class="proj-card-body">
           <div class="proj-card-head">
-            <h3>QUILL<em>Independent research · First author</em></h3>
+            <h3><a href="project-quill.html" data-detail-sheet>QUILL<em>Independent research · First author</em></a></h3>
             <span class="proj-card-go">→</span>
           </div>
-          <p class="proj-desc">Quill separates a short monophonic recording into two reusable assets: a timbre, modeled by a DDSP harmonic-plus-noise network of about 500,000 parameters, and a note-level behavior library of pitch and dynamics trajectories. Either can be swapped across instruments without retraining. Validated by 12 of 12 source-attribution checks and a listening study with 19 listeners.</p>
-          <div class="tag-row"><span class="tag">Timbre</span><span class="tag">DDSP</span><span class="tag">Cross-Instrument Synthesis</span><span class="tag">Audiotool Let's Build 2026 · 3rd Place, Sound Design &amp; Synthesis</span></div>
-          <div class="proj-card-links"><span onclick="event.preventDefault();window.open('https://ismir2026program.ismir.net/lbd_613.html#details','_blank')">ISMIR 2026 ↗</span></div>
+          <p class="proj-desc">Quill is a real-time synthesizer that separates instrumental timbre from performance behavior. Musicians can play new melodies via MIDI with the sound of one recording and the gestures of another.</p>
+          <div class="tag-row"><span class="tag">Audio Synthesis</span><span class="tag">DDSP</span><span class="tag">Performance Modeling</span><span class="tag">Real-Time MIDI</span></div>
+          <div class="proj-card-links">
+            <a href="https://ismir2026program.ismir.net/lbd_613.html#details" target="_blank" rel="noopener">ISMIR 2026 ↗</a>
+            <a href="https://audiotool.github.io/shortlist_letsbuild_part1/" target="_blank" rel="noopener" aria-label="Audiotool Let’s Build 2026, third place in Sound Design and Synthesis">Audiotool · 3rd in Sound Design ↗</a>
+          </div>
         </div>
-      </a>
+      </article>
 
       <a class="proj-card reveal" href="project-pocketproducer.html" data-hover>
         <div class="proj-thumb">
@@ -688,23 +697,23 @@ footer{
             <h3>Pocket Producer<em>Independent research · First author</em></h3>
             <span class="proj-card-go">→</span>
           </div>
-          <p class="proj-desc">A notebook for unfinished musical ideas. When you have a song open, it brings back sketches you recorded months ago that might fit, shows the rhythm and harmony behind each suggestion, and lets you try one in the session and undo it.</p>
-          <div class="tag-row"><span class="tag">Retrieval</span><span class="tag">Session Context</span><span class="tag">Creativity Support</span><span class="tag">Audiotool Let's Build 2026 · 3rd Place, Ideation</span></div>
+          <p class="proj-desc">A web-based multi-agent system that organizes your demos, voice memos, and lyric fragments, then suggests which ones might work together in a new song.</p>
+          <div class="tag-row"><span class="tag">Music Retrieval</span><span class="tag">Interactive Audio</span><span class="tag">Creativity Support</span><span class="tag">Audiotool Let's Build 2026 · 3rd Place, Ideation</span></div>
           <div class="proj-card-links"><span onclick="event.preventDefault();window.open('https://ismir2026program.ismir.net/lbd_609.html#details','_blank')">ISMIR 2026 ↗</span></div>
         </div>
       </a>
 
       <a class="proj-card reveal" href="project-secondself.html" data-hover>
         <div class="proj-thumb">
-          <div class="ph harp-thumb ss-thumb" aria-hidden="true"><span class="harp-thumb-label">Interactive vocal performance</span><span class="harp-thumb-title">Second Self</span><span class="harp-thumb-note">Max for Live · Ongoing</span></div>
+          <div class="ph harp-thumb ss-thumb" aria-hidden="true"><span class="harp-thumb-label">Interactive vocal performance</span><span class="harp-thumb-title">Second Self</span><span class="harp-thumb-note">Max for Live · 2026</span></div>
         </div>
         <div class="proj-card-body">
           <div class="proj-card-head">
             <h3>Second Self<em>Independent project · Live performance system</em></h3>
             <span class="proj-card-go">→</span>
           </div>
-          <p class="proj-desc">An automated performance system in Max for Live. As I sing, it records and slices my voice and brings earlier phrases back over the chord they were sung on, at the same place in the bar, so I sing with myself from earlier in the same performance. Over four acts the second voice goes from following me to leading me.</p>
-          <div class="tag-row"><span class="tag">Max/MSP</span><span class="tag">Live Performance</span><span class="tag">Real-Time Audio</span><span class="tag">Ableton Live</span></div>
+          <p class="proj-desc">I built a Max for Live system that turns my singing into counterpoint as I perform. By the last verse, my recorded voice is half a verse ahead of me. When I stop singing, it finishes the song.</p>
+          <div class="tag-row"><span class="tag">Max/MSP</span><span class="tag">FluCoMa</span><span class="tag">Real-Time Audio</span><span class="tag">Algorithmic Composition</span></div>
         </div>
       </a>
 
@@ -892,7 +901,9 @@ footer{
 </footer>
 
 <script src="js/main.js?v=54"></script>
-<script src="js/sheet.js?v=9"></script>
+<script defer src="js/pocket-listen.js?v=2"></script>
+<script defer src="assets/second-self/listen.js"></script>
+<script src="js/sheet.js?v=22"></script>
 <script type="module" src="assets/as-you-read/site-score.mjs?v=40"></script>
 </body>
 </html>
